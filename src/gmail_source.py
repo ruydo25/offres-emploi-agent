@@ -23,7 +23,7 @@ EXPEDITEURS = [
     "contact@jobijoba.com",
     "notify-noreply@google.com",
 ]
-REQUETE = "newer_than:3d (" + " OR ".join(f"from:{e}" for e in EXPEDITEURS) + ")"
+REQUETE = "newer_than:8d (" + " OR ".join(f"from:{e}" for e in EXPEDITEURS) + ")"
 MOTIF_TITRE = re.compile(r"^(?P<titre>.+?) chez (?P<entreprise>.+?)(?: et \d+ .*)?$")
 
 

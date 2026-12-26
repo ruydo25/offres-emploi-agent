@@ -2,7 +2,7 @@ name: Récap des offres
 
 on:
   schedule:
-    - cron: "0 17 * * *"   # 18h00 à Paris en heure d'hiver (17h UTC)
+    - cron: "0 17 * * 1,4"   # lundi et jeudi, 18h00 à Paris en heure d'hiver (17h UTC)
   workflow_dispatch:
 
 jobs:
