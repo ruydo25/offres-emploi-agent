@@ -119,10 +119,16 @@ def main() -> int:
     vues = charger_vues()
     retenues = []
     a_verifier = []
+    deja_vues_cette_fois = set()
     for offre in charger_offres():
         if offre["id"] in vues:
             continue
         vues.add(offre["id"])
+        # Même offre reçue dans plusieurs alertes : on ne la traite qu'une fois.
+        cle = (normaliser(offre.get("titre", "")), normaliser(offre.get("entreprise", "")))
+        if cle in deja_vues_cette_fois:
+            continue
+        deja_vues_cette_fois.add(cle)
         if not dans_la_zone(offre, criteres) or exclue(offre, criteres):
             continue
         offre["analyse"] = scorer(offre, criteres)

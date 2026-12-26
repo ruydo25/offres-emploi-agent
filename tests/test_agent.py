@@ -72,3 +72,20 @@ def test_tronquer_respecte_la_limite_et_ajoute_le_lien():
 
 def test_tronquer_laisse_les_petits_textes():
     assert agent.tronquer("court") == "court"
+
+
+def test_doublons_meme_titre_et_entreprise_ignores(tmp_path, monkeypatch):
+    import json as _json
+
+    doublons = [
+        {"id": "a", "titre": "Référent handicap", "entreprise": "Asso", "lieu": "Thann", "description": ""},
+        {"id": "b", "titre": "Référent handicap", "entreprise": "Asso", "lieu": "Thann", "description": ""},
+    ]
+    monkeypatch.setattr(agent, "charger_offres", lambda: [dict(o) for o in doublons])
+    monkeypatch.setattr(agent, "VUES", tmp_path / "vues.json")
+    monkeypatch.setattr(agent, "RECAP", tmp_path / "recap.md")
+    monkeypatch.delenv("NTFY_TOPIC", raising=False)
+    agent.main()
+    recap = (tmp_path / "recap.md").read_text(encoding="utf-8")
+    assert recap.count("Référent handicap") == 1
+    assert set(_json.loads((tmp_path / "vues.json").read_text(encoding="utf-8"))) == {"a", "b"}
