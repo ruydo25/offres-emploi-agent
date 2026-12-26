@@ -1,0 +1,6 @@
+[
+  {"id": "ex-1", "titre": "Opérateur production et qualité", "entreprise": "Exemple SA", "lieu": "Mulhouse (68)",
+   "description": "Polyvalence, suivi de production, amélioration continue, contrôle qualité.", "contrat": "CDI", "teletravail": false, "url": "https://example.com/1"},
+  {"id": "ex-2", "titre": "Assistant virtuel IA", "entreprise": "Exemple SARL", "lieu": "Colmar (68)",
+   "description": "Assistance, automatisation, outils no-code, création de contenu.", "contrat": "CDI", "teletravail": true, "url": "https://example.com/2"}
+]

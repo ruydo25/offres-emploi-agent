@@ -1,0 +1,26 @@
+name: Récap des offres
+
+on:
+  schedule:
+    - cron: "0 17 * * *"   # 18h00 à Paris en heure d'hiver (17h UTC)
+  workflow_dispatch:
+
+jobs:
+  recap:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pytest -q tests
+      - run: python src/agent.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      - run: |
+          git config user.name "agent-offres"
+          git config user.email "agent-offres@users.noreply.github.com"
+          git add offres/vues.json recap.md
+          git diff --cached --quiet || (git commit -m "Récap du jour" && git push)
