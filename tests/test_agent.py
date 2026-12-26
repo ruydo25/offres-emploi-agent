@@ -37,3 +37,21 @@ def test_scoring_famille_production():
 
 def test_interim_exclu():
     assert agent.exclue(offre(titre="Intérim opérateur"), CRITERES)
+
+
+def test_prompt_contient_offre_et_profil():
+    import analyse_ia
+
+    o = offre(titre="Opérateur qualité", entreprise="Exemple", description="contrôle qualité")
+    prompt = analyse_ia.construire_prompt(o, "PROFIL-TEST", CRITERES)
+    assert "Opérateur qualité" in prompt and "PROFIL-TEST" in prompt and "JSON" in prompt
+
+
+def test_sans_cle_api_rien_n_est_fait(monkeypatch):
+    import analyse_ia
+
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    o = offre(titre="Test")
+    o["analyse"] = {"score": 1}
+    analyse_ia.enrichir([o], CRITERES)
+    assert "avis_ia" not in o

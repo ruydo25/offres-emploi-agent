@@ -77,6 +77,9 @@ def construire_recap(offres_retenues: list[dict]) -> str:
         )
         if o.get("url"):
             lignes.append(f"  {o['url']}")
+        if o.get("avis_ia"):
+            avis = o["avis_ia"]
+            lignes.append(f"  Avis IA : {avis.get('recommandation', '?')} — {avis.get('justification', '')}")
     return "\n".join(lignes) + "\n"
 
 
@@ -105,6 +108,11 @@ def main() -> int:
         offre["analyse"] = scorer(offre, criteres)
         if offre["analyse"]["score"] > 0:
             retenues.append(offre)
+
+    if retenues:
+        from analyse_ia import enrichir  # import local : le module est optionnel
+
+        enrichir(retenues, criteres)
 
     VUES.write_text(json.dumps(sorted(vues), ensure_ascii=False, indent=2), encoding="utf-8")
     recap = construire_recap(retenues)
