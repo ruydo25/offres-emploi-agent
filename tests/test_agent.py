@@ -61,3 +61,14 @@ def test_recap_affiche_section_a_verifier():
     o = offre(titre="Référent handicap", entreprise="Asso", lieu="Aspach-Michelbach")
     recap = agent.construire_recap([], [o])
     assert "À vérifier" in recap and "Référent handicap" in recap
+
+
+def test_tronquer_respecte_la_limite_et_ajoute_le_lien():
+    long = "é" * 5000
+    resultat = agent.tronquer(long)
+    assert len(resultat.encode("utf-8")) <= agent.LIMITE_NTFY + 200
+    assert "récap complet" in resultat
+
+
+def test_tronquer_laisse_les_petits_textes():
+    assert agent.tronquer("court") == "court"

@@ -89,14 +89,27 @@ def construire_recap(offres_retenues: list[dict], a_verifier: list[dict] | None 
     return "\n".join(lignes) + "\n"
 
 
-def envoyer_ntfy(message: str) -> None:
+LIMITE_NTFY = 3500  # octets, pour rester sous la limite d'une notification ntfy
+LIEN_RECAP = "https://github.com/ruydo25/offres-emploi-agent/blob/main/recap.md"
+
+
+def tronquer(texte: str, limite: int = LIMITE_NTFY) -> str:
+    """Coupe le texte à la limite d'octets sans casser un caractère UTF-8."""
+    octets = texte.encode("utf-8")
+    if len(octets) <= limite:
+        return texte
+    coupe = octets[: limite - 80].decode("utf-8", errors="ignore")
+    return coupe + f"\n\n… récap complet : {LIEN_RECAP}"
+
+
+def envoyer_ntfy(titre: str, corps: str) -> None:
     topic = os.environ.get("NTFY_TOPIC")
     if not topic:
         return
     requete = urllib.request.Request(
         f"https://ntfy.sh/{topic}",
-        data=message.encode("utf-8"),
-        headers={"Title": "Offres d'emploi du jour"},
+        data=tronquer(corps).encode("utf-8"),
+        headers={"Title": titre, "Click": LIEN_RECAP},
     )
     urllib.request.urlopen(requete, timeout=10)
 
@@ -126,7 +139,10 @@ def main() -> int:
     VUES.write_text(json.dumps(sorted(vues), ensure_ascii=False, indent=2), encoding="utf-8")
     recap = construire_recap(retenues, a_verifier)
     RECAP.write_text(recap, encoding="utf-8")
-    envoyer_ntfy(f"{len(retenues)} offre(s) retenue(s), {len(a_verifier)} à vérifier")
+    envoyer_ntfy(
+        f"Offres : {len(retenues)} retenue(s), {len(a_verifier)} à vérifier",
+        recap,
+    )
     print(recap)
     return 0
 
