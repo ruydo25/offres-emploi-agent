@@ -55,3 +55,9 @@ def test_sans_cle_api_rien_n_est_fait(monkeypatch):
     o["analyse"] = {"score": 1}
     analyse_ia.enrichir([o], CRITERES)
     assert "avis_ia" not in o
+
+
+def test_recap_affiche_section_a_verifier():
+    o = offre(titre="Référent handicap", entreprise="Asso", lieu="Aspach-Michelbach")
+    recap = agent.construire_recap([], [o])
+    assert "À vérifier" in recap and "Référent handicap" in recap

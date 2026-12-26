@@ -65,7 +65,7 @@ def charger_vues() -> set[str]:
     return set(json.loads(VUES.read_text(encoding="utf-8"))) if VUES.exists() else set()
 
 
-def construire_recap(offres_retenues: list[dict]) -> str:
+def construire_recap(offres_retenues: list[dict], a_verifier: list[dict] | None = None) -> str:
     lignes = ["# Récap des offres", ""]
     if not offres_retenues:
         lignes.append("Aucune nouvelle offre correspondante aujourd'hui.")
@@ -80,6 +80,12 @@ def construire_recap(offres_retenues: list[dict]) -> str:
         if o.get("avis_ia"):
             avis = o["avis_ia"]
             lignes.append(f"  Avis IA : {avis.get('recommandation', '?')} — {avis.get('justification', '')}")
+    if a_verifier:
+        lignes += ["", "## À vérifier (dans la zone, sans mot-clé)", ""]
+        for o in a_verifier:
+            lignes.append(f"- **{o['titre']}** — {o.get('entreprise', '?')} ({o.get('lieu') or 'lieu dans l\'extrait'})")
+            if o.get("url"):
+                lignes.append(f"  {o['url']}")
     return "\n".join(lignes) + "\n"
 
 
@@ -99,6 +105,7 @@ def main() -> int:
     criteres = json.loads(CRITERES.read_text(encoding="utf-8"))
     vues = charger_vues()
     retenues = []
+    a_verifier = []
     for offre in charger_offres():
         if offre["id"] in vues:
             continue
@@ -108,6 +115,8 @@ def main() -> int:
         offre["analyse"] = scorer(offre, criteres)
         if offre["analyse"]["score"] > 0:
             retenues.append(offre)
+        else:
+            a_verifier.append(offre)
 
     if retenues:
         from analyse_ia import enrichir  # import local : le module est optionnel
@@ -115,9 +124,9 @@ def main() -> int:
         enrichir(retenues, criteres)
 
     VUES.write_text(json.dumps(sorted(vues), ensure_ascii=False, indent=2), encoding="utf-8")
-    recap = construire_recap(retenues)
+    recap = construire_recap(retenues, a_verifier)
     RECAP.write_text(recap, encoding="utf-8")
-    envoyer_ntfy(f"{len(retenues)} nouvelle(s) offre(s) correspondante(s)")
+    envoyer_ntfy(f"{len(retenues)} offre(s) retenue(s), {len(a_verifier)} à vérifier")
     print(recap)
     return 0
 
