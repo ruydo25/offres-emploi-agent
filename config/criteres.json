@@ -1,0 +1,27 @@
+{
+  "zone": {
+    "reference": "Cernay (68700)",
+    "rayon_km": 15,
+    "communes_indicatives": ["Cernay", "Thann", "Mulhouse", "Illzach", "Wittenheim", "Kingersheim", "Rixheim", "Sausheim", "Guebwiller", "Saint-Louis"],
+    "teletravail_hors_zone_accepte": true
+  },
+  "familles": {
+    "production_qualite_numerique": {
+      "mots_cles_positifs": ["production", "qualité", "polyvalence", "formation", "amélioration continue", "lean", "MES", "données", "logistique"],
+      "bonus": ["IA", "automatisation", "suivi de production", "numérique"]
+    },
+    "transition_numerique_ia": {
+      "mots_cles_positifs": ["assistance", "support", "formation interne", "assistant virtuel", "création de contenu", "no-code", "bureautique", "IA", "automatisation"],
+      "bonus": ["junior", "débutant accepté", "industrie"]
+    }
+  },
+  "contrat": {
+    "prefere": ["CDI"],
+    "signaler_cumul_micro_entreprise": true
+  },
+  "exclusions": {
+    "diplome_minimum_bac_plus_5_sans_alternative": true,
+    "interim_sans_perspective": true,
+    "poste_de_nuit_incompatible": "à définir"
+  }
+}
