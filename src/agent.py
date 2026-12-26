@@ -28,7 +28,8 @@ def dans_la_zone(offre: dict, criteres: dict) -> bool:
     zone = criteres["zone"]
     if zone.get("teletravail_hors_zone_accepte") and offre.get("teletravail"):
         return True
-    lieu = normaliser(offre.get("lieu", ""))
+    # Si le lieu est absent (alertes email), on cherche une commune dans l'extrait.
+    lieu = normaliser(offre.get("lieu") or offre.get("description", ""))
     return any(normaliser(c) in lieu for c in zone["communes_indicatives"])
 
 
