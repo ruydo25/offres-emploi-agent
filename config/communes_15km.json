@@ -1,0 +1,402 @@
+[
+  {
+    "nom": "Cernay",
+    "code_postal": "68700",
+    "distance_km": 0.0
+  },
+  {
+    "nom": "Aspach-le-Bas",
+    "code_postal": "68700",
+    "distance_km": 3.4
+  },
+  {
+    "nom": "Vieux-Thann",
+    "code_postal": "68800",
+    "distance_km": 3.7
+  },
+  {
+    "nom": "Uffholtz",
+    "code_postal": "68700",
+    "distance_km": 4.1
+  },
+  {
+    "nom": "Schweighouse-Thann",
+    "code_postal": "68520",
+    "distance_km": 4.4
+  },
+  {
+    "nom": "Steinbach",
+    "code_postal": "68700",
+    "distance_km": 4.4
+  },
+  {
+    "nom": "Aspach-Michelbach",
+    "code_postal": "68700",
+    "distance_km": 4.5
+  },
+  {
+    "nom": "Wittelsheim",
+    "code_postal": "68310",
+    "distance_km": 5.2
+  },
+  {
+    "nom": "Reiningue",
+    "code_postal": "68950",
+    "distance_km": 5.4
+  },
+  {
+    "nom": "Wattwiller",
+    "code_postal": "68700",
+    "distance_km": 5.4
+  },
+  {
+    "nom": "Leimbach",
+    "code_postal": "68800",
+    "distance_km": 6.0
+  },
+  {
+    "nom": "Berrwiller",
+    "code_postal": "68500",
+    "distance_km": 6.4
+  },
+  {
+    "nom": "Roderen",
+    "code_postal": "68800",
+    "distance_km": 6.6
+  },
+  {
+    "nom": "Staffelfelden",
+    "code_postal": "68850",
+    "distance_km": 7.0
+  },
+  {
+    "nom": "Thann",
+    "code_postal": "68800",
+    "distance_km": 7.1
+  },
+  {
+    "nom": "Burnhaupt-le-Haut",
+    "code_postal": "68520",
+    "distance_km": 7.4
+  },
+  {
+    "nom": "Guewenheim",
+    "code_postal": "68116",
+    "distance_km": 7.7
+  },
+  {
+    "nom": "Hartmannswiller",
+    "code_postal": "68500",
+    "distance_km": 7.7
+  },
+  {
+    "nom": "Lutterbach",
+    "code_postal": "68460",
+    "distance_km": 7.9
+  },
+  {
+    "nom": "Richwiller",
+    "code_postal": "68120",
+    "distance_km": 8.0
+  },
+  {
+    "nom": "Heimsbrunn",
+    "code_postal": "68990",
+    "distance_km": 8.2
+  },
+  {
+    "nom": "Bollwiller",
+    "code_postal": "68540",
+    "distance_km": 8.5
+  },
+  {
+    "nom": "Burnhaupt-le-Bas",
+    "code_postal": "68520",
+    "distance_km": 8.6
+  },
+  {
+    "nom": "Wuenheim",
+    "code_postal": "68500",
+    "distance_km": 8.6
+  },
+  {
+    "nom": "Bitschwiller-lès-Thann",
+    "code_postal": "68620",
+    "distance_km": 8.7
+  },
+  {
+    "nom": "Rammersmatt",
+    "code_postal": "68800",
+    "distance_km": 8.7
+  },
+  {
+    "nom": "Pfastatt",
+    "code_postal": "68120",
+    "distance_km": 8.9
+  },
+  {
+    "nom": "Bourbach-le-Bas",
+    "code_postal": "68290",
+    "distance_km": 9.4
+  },
+  {
+    "nom": "Morschwiller-le-Bas",
+    "code_postal": "68790",
+    "distance_km": 9.4
+  },
+  {
+    "nom": "Willer-sur-Thur",
+    "code_postal": "68760",
+    "distance_km": 9.8
+  },
+  {
+    "nom": "Soultz-Haut-Rhin",
+    "code_postal": "68360",
+    "distance_km": 10.0
+  },
+  {
+    "nom": "Bernwiller",
+    "code_postal": "68210",
+    "distance_km": 10.1
+  },
+  {
+    "nom": "Wittenheim",
+    "code_postal": "68270",
+    "distance_km": 10.1
+  },
+  {
+    "nom": "Feldkirch",
+    "code_postal": "68540",
+    "distance_km": 10.2
+  },
+  {
+    "nom": "Kingersheim",
+    "code_postal": "68260",
+    "distance_km": 10.2
+  },
+  {
+    "nom": "Sentheim",
+    "code_postal": "68780",
+    "distance_km": 10.3
+  },
+  {
+    "nom": "Soppe-le-Bas",
+    "code_postal": "68780",
+    "distance_km": 10.3
+  },
+  {
+    "nom": "Galfingue",
+    "code_postal": "68990",
+    "distance_km": 10.5
+  },
+  {
+    "nom": "Jungholtz",
+    "code_postal": "68500",
+    "distance_km": 10.6
+  },
+  {
+    "nom": "Pulversheim",
+    "code_postal": "68840",
+    "distance_km": 10.8
+  },
+  {
+    "nom": "Bourbach-le-Haut",
+    "code_postal": "68290",
+    "distance_km": 11.0
+  },
+  {
+    "nom": "Goldbach-Altenbach",
+    "code_postal": "68760",
+    "distance_km": 11.0
+  },
+  {
+    "nom": "Diefmatten",
+    "code_postal": "68780",
+    "distance_km": 11.2
+  },
+  {
+    "nom": "Gildwiller",
+    "code_postal": "68210",
+    "distance_km": 11.2
+  },
+  {
+    "nom": "Hochstatt",
+    "code_postal": "68720",
+    "distance_km": 11.5
+  },
+  {
+    "nom": "Le Haut Soultzbach",
+    "code_postal": "68780",
+    "distance_km": 11.6
+  },
+  {
+    "nom": "Rimbachzell",
+    "code_postal": "68500",
+    "distance_km": 11.6
+  },
+  {
+    "nom": "Hecken",
+    "code_postal": "68210",
+    "distance_km": 12.0
+  },
+  {
+    "nom": "Mulhouse",
+    "code_postal": "68100",
+    "distance_km": 12.1
+  },
+  {
+    "nom": "Lauw",
+    "code_postal": "68290",
+    "distance_km": 12.2
+  },
+  {
+    "nom": "Rimbach-près-Guebwiller",
+    "code_postal": "68500",
+    "distance_km": 12.2
+  },
+  {
+    "nom": "Frœningen",
+    "code_postal": "68720",
+    "distance_km": 12.4
+  },
+  {
+    "nom": "Moosch",
+    "code_postal": "68690",
+    "distance_km": 12.5
+  },
+  {
+    "nom": "Sternenberg",
+    "code_postal": "68780",
+    "distance_km": 12.5
+  },
+  {
+    "nom": "Raedersheim",
+    "code_postal": "68190",
+    "distance_km": 12.6
+  },
+  {
+    "nom": "Ungersheim",
+    "code_postal": "68190",
+    "distance_km": 12.7
+  },
+  {
+    "nom": "Bretten",
+    "code_postal": "68780",
+    "distance_km": 12.8
+  },
+  {
+    "nom": "Ruelisheim",
+    "code_postal": "68270",
+    "distance_km": 13.0
+  },
+  {
+    "nom": "Falkwiller",
+    "code_postal": "68210",
+    "distance_km": 13.2
+  },
+  {
+    "nom": "Geishouse",
+    "code_postal": "68690",
+    "distance_km": 13.2
+  },
+  {
+    "nom": "Balschwiller",
+    "code_postal": "68210",
+    "distance_km": 13.3
+  },
+  {
+    "nom": "Guebwiller",
+    "code_postal": "68500",
+    "distance_km": 13.4
+  },
+  {
+    "nom": "Malmerspach",
+    "code_postal": "68550",
+    "distance_km": 13.4
+  },
+  {
+    "nom": "Spechbach",
+    "code_postal": "68720",
+    "distance_km": 13.4
+  },
+  {
+    "nom": "Brunstatt-Didenheim",
+    "code_postal": "68350",
+    "distance_km": 13.5
+  },
+  {
+    "nom": "Issenheim",
+    "code_postal": "68500",
+    "distance_km": 13.7
+  },
+  {
+    "nom": "Eteimbes",
+    "code_postal": "68210",
+    "distance_km": 13.8
+  },
+  {
+    "nom": "Sickert",
+    "code_postal": "68290",
+    "distance_km": 13.9
+  },
+  {
+    "nom": "Guevenatten",
+    "code_postal": "68210",
+    "distance_km": 14.1
+  },
+  {
+    "nom": "Illzach",
+    "code_postal": "68110",
+    "distance_km": 14.1
+  },
+  {
+    "nom": "Murbach",
+    "code_postal": "68530",
+    "distance_km": 14.1
+  },
+  {
+    "nom": "Bellemagny",
+    "code_postal": "68210",
+    "distance_km": 14.3
+  },
+  {
+    "nom": "Saint-Amarin",
+    "code_postal": "68550",
+    "distance_km": 14.3
+  },
+  {
+    "nom": "Saint-Bernard",
+    "code_postal": "68720",
+    "distance_km": 14.3
+  },
+  {
+    "nom": "Buethwiller",
+    "code_postal": "68210",
+    "distance_km": 14.7
+  },
+  {
+    "nom": "Illfurth",
+    "code_postal": "68720",
+    "distance_km": 14.7
+  },
+  {
+    "nom": "Buhl",
+    "code_postal": "68530",
+    "distance_km": 14.8
+  },
+  {
+    "nom": "Masevaux-Niederbruck",
+    "code_postal": "68290",
+    "distance_km": 14.9
+  },
+  {
+    "nom": "Traubach-le-Haut",
+    "code_postal": "68210",
+    "distance_km": 14.9
+  },
+  {
+    "nom": "Wegscheid",
+    "code_postal": "68290",
+    "distance_km": 15.0
+  }
+]

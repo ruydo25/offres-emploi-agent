@@ -1,22 +1,135 @@
 {
   "zone": {
-    "reference": "Cernay (68700)",
+    "reference": "Cernay (68700), centre de la commune",
     "rayon_km": 15,
-    "communes_indicatives": ["Cernay", "Thann", "Mulhouse", "Illzach", "Wittenheim", "Kingersheim", "Rixheim", "Sausheim", "Guebwiller", "Saint-Louis"],
-    "teletravail_hors_zone_accepte": true
+    "communes_indicatives": [
+      "Cernay",
+      "Aspach-le-Bas",
+      "Vieux-Thann",
+      "Uffholtz",
+      "Schweighouse-Thann",
+      "Steinbach",
+      "Aspach-Michelbach",
+      "Wittelsheim",
+      "Reiningue",
+      "Wattwiller",
+      "Leimbach",
+      "Berrwiller",
+      "Roderen",
+      "Staffelfelden",
+      "Thann",
+      "Burnhaupt-le-Haut",
+      "Guewenheim",
+      "Hartmannswiller",
+      "Lutterbach",
+      "Richwiller",
+      "Heimsbrunn",
+      "Bollwiller",
+      "Burnhaupt-le-Bas",
+      "Wuenheim",
+      "Bitschwiller-lès-Thann",
+      "Rammersmatt",
+      "Pfastatt",
+      "Bourbach-le-Bas",
+      "Morschwiller-le-Bas",
+      "Willer-sur-Thur",
+      "Soultz-Haut-Rhin",
+      "Bernwiller",
+      "Wittenheim",
+      "Feldkirch",
+      "Kingersheim",
+      "Sentheim",
+      "Soppe-le-Bas",
+      "Galfingue",
+      "Jungholtz",
+      "Pulversheim",
+      "Bourbach-le-Haut",
+      "Goldbach-Altenbach",
+      "Diefmatten",
+      "Gildwiller",
+      "Hochstatt",
+      "Le Haut Soultzbach",
+      "Rimbachzell",
+      "Hecken",
+      "Mulhouse",
+      "Lauw",
+      "Rimbach-près-Guebwiller",
+      "Frœningen",
+      "Moosch",
+      "Sternenberg",
+      "Raedersheim",
+      "Ungersheim",
+      "Bretten",
+      "Ruelisheim",
+      "Falkwiller",
+      "Geishouse",
+      "Balschwiller",
+      "Guebwiller",
+      "Malmerspach",
+      "Spechbach",
+      "Brunstatt-Didenheim",
+      "Issenheim",
+      "Eteimbes",
+      "Sickert",
+      "Guevenatten",
+      "Illzach",
+      "Murbach",
+      "Bellemagny",
+      "Saint-Amarin",
+      "Saint-Bernard",
+      "Buethwiller",
+      "Illfurth",
+      "Buhl",
+      "Masevaux-Niederbruck",
+      "Traubach-le-Haut",
+      "Wegscheid"
+    ],
+    "teletravail_hors_zone_accepte": true,
+    "source": "geo.api.gouv.fr, distance à vol d'oiseau entre centres de communes (config/communes_15km.json)"
   },
   "familles": {
     "production_qualite_numerique": {
-      "mots_cles_positifs": ["production", "qualité", "polyvalence", "formation", "amélioration continue", "lean", "MES", "données", "logistique"],
-      "bonus": ["IA", "automatisation", "suivi de production", "numérique"]
+      "mots_cles_positifs": [
+        "production",
+        "qualité",
+        "polyvalence",
+        "formation",
+        "amélioration continue",
+        "lean",
+        "MES",
+        "données",
+        "logistique"
+      ],
+      "bonus": [
+        "IA",
+        "automatisation",
+        "suivi de production",
+        "numérique"
+      ]
     },
     "transition_numerique_ia": {
-      "mots_cles_positifs": ["assistance", "support", "formation interne", "assistant virtuel", "création de contenu", "no-code", "bureautique", "IA", "automatisation"],
-      "bonus": ["junior", "débutant accepté", "industrie"]
+      "mots_cles_positifs": [
+        "assistance",
+        "support",
+        "formation interne",
+        "assistant virtuel",
+        "création de contenu",
+        "no-code",
+        "bureautique",
+        "IA",
+        "automatisation"
+      ],
+      "bonus": [
+        "junior",
+        "débutant accepté",
+        "industrie"
+      ]
     }
   },
   "contrat": {
-    "prefere": ["CDI"],
+    "prefere": [
+      "CDI"
+    ],
     "signaler_cumul_micro_entreprise": true
   },
   "exclusions": {
