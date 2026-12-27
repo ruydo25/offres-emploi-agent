@@ -89,3 +89,24 @@ def test_doublons_meme_titre_et_entreprise_ignores(tmp_path, monkeypatch):
     recap = (tmp_path / "recap.md").read_text(encoding="utf-8")
     assert recap.count("Référent handicap") == 1
     assert set(_json.loads((tmp_path / "vues.json").read_text(encoding="utf-8"))) == {"a", "b"}
+
+
+def test_analyser_ignore_les_blocs_de_reflexion():
+    import analyse_ia
+
+    class Bloc:
+        def __init__(self, type_, texte=""):
+            self.type, self.text = type_, texte
+
+    class Reponse:
+        content = [Bloc("thinking"), Bloc("text", '{"recommandation": "postuler", "justification": "ok"}')]
+
+    class Messages:
+        def create(self, **kw):
+            return Reponse()
+
+    class Client:
+        messages = Messages()
+
+    avis = analyse_ia.analyser({"titre": "T"}, Client(), "profil", CRITERES)
+    assert avis["recommandation"] == "postuler"

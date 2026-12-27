@@ -36,7 +36,8 @@ def analyser(offre: dict, client, profil: str, criteres: dict) -> dict:
         max_tokens=600,
         messages=[{"role": "user", "content": construire_prompt(offre, profil, criteres)}],
     )
-    texte = reponse.content[0].text.strip()
+    # Le modèle peut renvoyer d'autres blocs (réflexion) : on garde le bloc de texte.
+    texte = "".join(b.text for b in reponse.content if getattr(b, "type", "") == "text").strip()
     try:
         return json.loads(texte)
     except json.JSONDecodeError:
@@ -54,4 +55,7 @@ def enrichir(offres: list[dict], criteres: dict) -> None:
     profil = PROFIL.read_text(encoding="utf-8")
     limite = int(os.environ.get("ANALYSE_MAX", "15"))
     for offre in sorted(offres, key=lambda o: o["analyse"]["score"], reverse=True)[:limite]:
-        offre["avis_ia"] = analyser(offre, client, profil, criteres)
+        try:
+            offre["avis_ia"] = analyser(offre, client, profil, criteres)
+        except Exception as erreur:  # un avis raté ne doit pas bloquer le récap
+            print(f"Analyse IA impossible pour {offre.get('titre', '?')} : {erreur}")
