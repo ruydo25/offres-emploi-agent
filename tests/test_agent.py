@@ -110,3 +110,24 @@ def test_analyser_ignore_les_blocs_de_reflexion():
 
     avis = analyse_ia.analyser({"titre": "T"}, Client(), "profil", CRITERES)
     assert avis["recommandation"] == "postuler"
+
+
+def test_analyser_retire_les_balises_json():
+    import analyse_ia
+
+    class Bloc:
+        type = "text"
+        text = '```json\n{"recommandation": "ignorer", "justification": "non"}\n```'
+
+    class Reponse:
+        content = [Bloc()]
+
+    class Messages:
+        def create(self, **kw):
+            return Reponse()
+
+    class Client:
+        messages = Messages()
+
+    avis = analyse_ia.analyser({"titre": "T"}, Client(), "profil", CRITERES)
+    assert avis == {"recommandation": "ignorer", "justification": "non"}

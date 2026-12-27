@@ -38,10 +38,13 @@ def analyser(offre: dict, client, profil: str, criteres: dict) -> dict:
     )
     # Le modèle peut renvoyer d'autres blocs (réflexion) : on garde le bloc de texte.
     texte = "".join(b.text for b in reponse.content if getattr(b, "type", "") == "text").strip()
+    # Retire les balises ```json ... ``` éventuelles autour de la réponse.
+    if texte.startswith("```"):
+        texte = texte.strip("`").removeprefix("json").strip()
     try:
         return json.loads(texte)
     except json.JSONDecodeError:
-        return {"justification": texte, "recommandation": "a_surveiller"}
+        return {"justification": texte[:300], "recommandation": "a_surveiller"}
 
 
 def enrichir(offres: list[dict], criteres: dict) -> None:
